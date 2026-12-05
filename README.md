@@ -28,3 +28,11 @@ bash restore.sh
 ## Warning
 
 `lean.sh` disables the phone app, so emergency calls are not possible until you run `restore.sh`.
+
+
+su -c "pm list packages -e" | sort > ~/enabled.txt
+wc -l ~/enabled.txt
+cat ~/enabled.txt
+
+
+su -c "cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER" | grep / | cut -d/ -f1 | sort -u
